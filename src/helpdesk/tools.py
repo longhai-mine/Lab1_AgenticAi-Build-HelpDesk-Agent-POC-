@@ -1,9 +1,11 @@
 """Read-only JSON lookup tools exposed to the helpdesk LLM."""
 
 import json
+import hashlib
 import secrets
 import threading
 import uuid
+import hmac
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -30,18 +32,21 @@ def _save_accounts(data: dict[str, Any]) -> None:
     temporary.replace(ACCOUNT_PATH)
 
 
-def create_account(player_tag: str) -> dict[str, Any]:
+def create_account(player_tag: str, password: str) -> dict[str, Any]:
     tag = player_tag.strip()
     if not tag or "#" not in tag:
         return {"created": False, "error": "Riot ID demo cần có dạng Tên#Tag."}
+    if len(password) < 8:
+        return {"created": False, "error": "Mật khẩu demo cần ít nhất 8 ký tự."}
     with STATE_LOCK:
         data = _read_json("accounts.json")
         if any(a["player_tag"].casefold() == tag.casefold() for a in data["accounts"]):
             return {"created": False, "error": "Riot ID này đã đăng ký."}
-        code = "DEMO-" + secrets.token_hex(4).upper()
-        data["accounts"].append({"player_tag": tag, "demo_code": code, "balance_rp": 10000})
+        salt = secrets.token_bytes(16)
+        password_hash = hashlib.pbkdf2_hmac("sha256", password.encode(), salt, 310000).hex()
+        data["accounts"].append({"player_tag": tag, "password_salt": salt.hex(), "password_hash": password_hash, "balance_rp": 10000})
         _save_accounts(data)
-    return {"created": True, "player_tag": tag, "demo_code": code, "balance_rp": 10000, "currency": "RP"}
+    return {"created": True, "player_tag": tag, "balance_rp": 10000, "currency": "RP"}
 
 
 def get_balance(player_tag: str) -> dict[str, Any]:
@@ -76,13 +81,20 @@ def purchase_skin(player_tag: str, skin_name: str) -> dict[str, Any]:
     return {"purchased": True, "order": order, "balance_rp": account["balance_rp"], "currency": "RP"}
 
 
-def authenticate_player(player_tag: str, demo_code: str) -> dict[str, Any]:
+def authenticate_player(player_tag: str, password: str) -> dict[str, Any]:
     """Validate a fictional demo account; never use real Riot credentials."""
     tag = player_tag.strip().casefold()
     with ACCOUNT_PATH.open(encoding="utf-8") as file:
         accounts = json.load(file).get("accounts", [])
     for account in accounts:
-        if account.get("player_tag", "").casefold() == tag and account.get("demo_code") == demo_code:
+        if account.get("player_tag", "").casefold() != tag:
+            continue
+        if account.get("password_hash"):
+            candidate = hashlib.pbkdf2_hmac("sha256", password.encode(), bytes.fromhex(account["password_salt"]), 310000).hex()
+            valid = hmac.compare_digest(candidate, account["password_hash"])
+        else:
+            valid = account.get("demo_code") == password
+        if valid:
             return {"authenticated": True, "player_tag": account["player_tag"]}
     return {"authenticated": False, "message": "Thông tin đăng nhập demo không hợp lệ."}
 
@@ -162,7 +174,7 @@ def lookup_available_skins(champion: str | None = None) -> dict[str, Any]:
 
 
 def search_helpdesk_knowledge(category: str, champion: str | None = None, role: str | None = None) -> dict[str, Any]:
-    """Read the existing meta/build/shop knowledge packs without copying their data."""
+    """Return only compact matching records from repository knowledge snapshots."""
     paths = {
         "meta": PROJECT_ROOT / "meta" / "snapshot.json",
         "builds": PROJECT_ROOT / "builds" / "snapshot.json",
@@ -175,18 +187,26 @@ def search_helpdesk_knowledge(category: str, champion: str | None = None, role: 
         data = json.load(file)
 
     rows = data.get("champions", data.get("items", []))
+    if category in {"meta", "builds"} and not champion:
+        return {"found": False, "error": "champion_required", "message": "Cần biết tướng để tra snapshot gọn và chính xác."}
     if champion:
         name = champion.strip().casefold()
-        rows = [row for row in rows if name in str(row.get("champion") or row.get("name") or "").casefold()]
+        rows = [row for row in rows if name == str(row.get("champion") or row.get("name") or "").casefold()]
     if role:
         normalized_role = role.strip().casefold()
-        rows = [row for row in rows if str(row.get("role") or "").casefold() == normalized_role]
+        aliases = {"jungle": "jng", "middle": "mid", "bottom": "bot", "support": "sup"}
+        normalized_role = aliases.get(normalized_role, normalized_role)
+        rows = [row for row in rows if aliases.get(str(row.get("role") or "").casefold(), str(row.get("role") or "").casefold()) == normalized_role]
+    if category == "builds" and not role:
+        return {"found": False, "error": "role_required", "message": "Cần biết vị trí để tra build đúng champion-role."}
+    if category == "builds":
+        rows = [{**row, "game_examples": row.get("game_examples", [])[:5]} for row in rows]
     return {
         "found": bool(rows),
         "category": category,
         "captured_at": data.get("metadata", {}).get("captured_at"),
         "coverage": data.get("metadata", {}).get("coverage"),
         "count": len(rows),
-        "records": rows[:30],
+        "records": rows[:3] if category != "shop" else rows[:20],
         "source": "Repository knowledge snapshot; see the category README for limitations.",
     }

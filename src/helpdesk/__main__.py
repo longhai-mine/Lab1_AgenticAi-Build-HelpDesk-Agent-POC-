@@ -12,16 +12,21 @@ def main() -> None:
     mode = input("Chọn [1] đăng nhập demo hoặc [2] tạo tài khoản mới: ").strip()
     if mode == "2":
         player_tag = input("Riot ID demo mới (Tên#Tag): ").strip()
-        created = create_account(player_tag)
+        password = getpass("Tạo mật khẩu demo (ít nhất 8 ký tự): ")
+        confirm = getpass("Nhập lại mật khẩu demo: ")
+        if password != confirm:
+            print("Hai mật khẩu không khớp.")
+            return
+        created = create_account(player_tag, password)
         if not created.get("created"):
             print(created.get("error", "Không tạo được tài khoản."))
             return
-        print(f"Tài khoản đã tạo. Mã demo (hãy lưu lại): {created['demo_code']}")
-        auth = authenticate_player(player_tag, created["demo_code"])
+        print("Đã tạo tài khoản demo với ví 10.000 RP.")
+        auth = authenticate_player(player_tag, password)
     else:
         player_tag = input("Đăng nhập bằng Riot ID demo (Tên#Tag): ").strip()
-        demo_code = getpass("Mã truy cập demo: ")
-        auth = authenticate_player(player_tag, demo_code)
+        password = getpass("Mật khẩu demo: ")
+        auth = authenticate_player(player_tag, password)
     if not auth.get("authenticated"):
         print("Không xác thực được tài khoản demo. Kết thúc phiên.")
         return

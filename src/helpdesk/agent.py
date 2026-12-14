@@ -10,7 +10,7 @@ from openai import NotFoundError
 from dotenv import load_dotenv
 
 from .tool_schemas import TOOL_SCHEMAS
-from .tools import create_account, get_balance, lookup_available_skins, lookup_my_orders, lookup_order, purchase_skin, search_helpdesk_knowledge
+from .tools import get_balance, lookup_available_skins, lookup_my_orders, lookup_order, purchase_skin, search_helpdesk_knowledge
 
 
 SYSTEM_PROMPT = """Bạn là Rift Support, trợ lý hỗ trợ người chơi League of Legends.
@@ -54,11 +54,6 @@ class HelpdeskAgent:
             return get_balance(self.player_tag)
         if name == "purchase_skin":
             return purchase_skin(self.player_tag, arguments["skin_name"])
-        if name == "create_account":
-            result = create_account(arguments["player_tag"])
-            if result.get("created"):
-                self.player_tag = result["player_tag"]
-            return result
         if name == "lookup_order":
             return lookup_order(arguments["order_id"], self.player_tag)
         if name == "lookup_available_skins":
