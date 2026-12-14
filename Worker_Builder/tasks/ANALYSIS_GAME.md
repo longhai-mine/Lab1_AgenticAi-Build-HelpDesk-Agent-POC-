@@ -1,8 +1,8 @@
-# WB-001 — Phân tích meta game hiện tại
+# WB-001 — Phân tích meta game hiện tại và tạo knowledge pack
 
 ## Mục tiêu
 
-Phân tích meta *League of Legends* hiện tại bằng dữ liệu công khai trên [Lolalytics](https://lolalytics.com/) và viết báo cáo tiếng Việt để dùng làm đầu vào cho Helpdesk Agent. Đây là nghiên cứu dữ liệu cho sản phẩm; không xây scraper/API và không sửa code ứng dụng trong task này.
+Phân tích meta *League of Legends* hiện tại bằng dữ liệu công khai trên [Lolalytics](https://lolalytics.com/) và tạo một thư mục `meta/` mà LLM tương lai có thể đọc để hiểu phạm vi, nguồn, giới hạn rồi sử dụng dữ liệu ngay. Đây là nghiên cứu dữ liệu cho sản phẩm; không xây scraper/API và không sửa code ứng dụng trong task này.
 
 ## Nguồn và phạm vi
 
@@ -13,10 +13,42 @@ Phân tích meta *League of Legends* hiện tại bằng dữ liệu công khai 
 - Chọn đại diện theo từng vị trí (top, jungle, mid, bot, support), nêu nhóm mạnh/đáng chú ý và ít nhất một trường hợp cần thận trọng do mẫu nhỏ hoặc pick/ban cao. Không khẳng định nhân quả từ thống kê mô tả.
 - Thêm liên kết trực tiếp tới trang/filter hỗ trợ kết luận; ghi nguồn gần từng bảng/nhận định. Không sao chép bài viết dài.
 
-## Đầu ra và allowlist
+## Cấu trúc đầu ra bắt buộc
 
-- Chỉ tạo/cập nhật: `Worker_Builder/results/meta_analysis.md`.
-- Báo cáo phải gồm: tóm tắt điều hành, phương pháp/filter, bảng 5 vị trí, giải thích cách đọc chỉ số và giới hạn, gợi ý cách agent nên trả lời câu hỏi meta, nguồn và thời điểm snapshot.
+- Chỉ tạo/cập nhật các file sau (allowlist):
+  - `meta/README.md`
+  - `meta/analysis.md`
+  - `meta/snapshot.json`
+- `meta/README.md` là entry point bắt buộc cho LLM. Ghi rõ mục đích, ngày cập nhật, filter và patch, định nghĩa metric/field, cách đọc `snapshot.json`, cách trích nguồn khi trả lời, giới hạn và quy trình refresh khi patch/filter đổi. Nêu rõ đây là snapshot thống kê, không phải lời khuyên đảm bảo thắng hay dữ liệu chính thức Riot.
+- `meta/analysis.md` gồm tóm tắt điều hành; phương pháp/filter; bảng cho cả 5 vị trí (top, jungle, mid, bot, support); nhóm tướng đáng chú ý; ít nhất một cảnh báo về pick/ban hoặc độ phổ biến thấp; cách áp dụng vào câu trả lời agent; giới hạn và nguồn đặt cạnh nhận định.
+- `meta/snapshot.json` chứa cùng dữ liệu cốt lõi ở dạng JSON hợp lệ để code/LLM đọc máy. Đề xuất schema tối thiểu:
+  ```json
+  {
+    "metadata": {
+      "source": "Lolalytics",
+      "captured_at": "ISO-8601 timestamp with timezone",
+      "patch": "string",
+      "region": "Global",
+      "queue": "Ranked Solo/Duo",
+      "rank_bracket": "Emerald+",
+      "source_url": "https://lolalytics.com/lol/tierlist/"
+    },
+    "champions": [
+      {
+        "name": "Fiora",
+        "role": "top",
+        "tier": "S+",
+        "win_rate_percent": 52.51,
+        "pick_rate_percent": 4.59,
+        "ban_rate_percent": 6.49,
+        "lane_rate_percent": 96.64,
+        "sample_size": null,
+        "source_url": "role-specific Lolalytics URL"
+      }
+    ]
+  }
+  ```
+- Fill `sample_size` only when the source exposes a verifiable champion/role sample count; otherwise use `null`, never estimate. Omit a metric only if unavailable and document that in README. Keep numeric rates as percentages (e.g. `52.51`, not `0.5251`). Ensure JSON parses and avoid prose-only claims that contradict the structured snapshot.
 - Dùng dữ liệu được quan sát thực tế tại lúc làm; không coi snapshot dưới đây là dữ liệu hiện hành nếu website đã đổi.
 
 ## Snapshot tham khảo khi brief được tạo
@@ -25,6 +57,7 @@ Trang chủ Lolalytics hiển thị patch **16.24**, Ranked Solo/Duo, Global, Em
 
 ## Hoàn tất
 
-- Báo cáo có thể đọc độc lập, tất cả số liệu gắn filter và nguồn.
+- README đủ để một LLM hiểu và sử dụng snapshot không cần hỏi lại định nghĩa/filter.
+- JSON parse hợp lệ; mọi số liệu trong báo cáo gắn filter và nguồn.
 - Không sửa file ngoài allowlist.
 - Chạy `git diff --check`, review diff, tạo một commit riêng, push `master` và báo SHA cho manager.
