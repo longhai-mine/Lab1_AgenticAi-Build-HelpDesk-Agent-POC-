@@ -1,3 +1,52 @@
-1. Meta hiện tại của Jarvan IV ở vị trí đi rừng như thế nào?
-2. Gợi ý lối lên đồ cho Ahri đường giữa dựa trên các build pro có trong dữ liệu.
-3. Ví của tôi còn bao nhiêu RP, và tôi có thể mua skin Astronaut Poppy với số RP đó không?
+Showcase 3 prompt quan trọng — Rift Support
+===========================================
+
+### 1. Tra meta theo tướng và vị trí
+
+**Prompt người dùng:**
+
+> Meta hiện tại của Jarvan IV ở vị trí đi rừng như thế nào?
+
+**Câu trả lời agent:**
+
+> **Jarvan IV (Jungle)** — snapshot meta, cập nhật 14/12/2026 (nguồn: Lolalytics tier list):
+>
+> - **Tier:** S
+> - **Win rate:** 51.82%
+> - **Pick rate:** 8.21%
+> - **Ban rate:** 2.14%
+> - **Đi rừng:** 94.49%
+>
+> Đây là dữ liệu snapshot, không phải feed live; số liệu tổng thể, chưa tính theo matchup cụ thể.
+
+### 2. Gợi ý build từ dữ liệu pro
+
+**Prompt người dùng:**
+
+> Gợi ý build đồ cho Ahri đường giữa.
+
+**Câu trả lời agent:**
+
+> **Ahri (Mid)** — snapshot 14/12/2026, nguồn Pros.lol:
+>
+> - Keystone thường gặp: **Electrocute**.
+> - Các món xuất hiện nhiều trong snapshot: **Malignance (78%)**, **Ionian Boots of Lucidity (54%)**, **Lich Bane (52%)**, **Sorcerer's Shoes (30%)**, **Zhonya's Hourglass (30%)**, **Rabadon's Deathcap (26%)**.
+> - Ví dụ các trận pro cho thấy lựa chọn đồ có thể thay đổi theo trận.
+>
+> Đây là dữ liệu snapshot pro, không phải build tối ưu cho mọi trận. Thứ tự mua trong dữ liệu chưa được xác minh; cần cân nhắc matchup và diễn biến game.
+
+### 3. Mua skin bằng số dư RP
+
+**Prompt người dùng:**
+
+> Mua Astronaut Poppy.
+
+**Câu trả lời agent:**
+
+> ✅ Mua thành công!
+>
+> - **Skin:** Astronaut Poppy
+> - **Giá:** 540 RP
+> - **Mã đơn:** ORD-00E38BE1B8
+> - **Trạng thái:** Thanh toán hoàn tất · Giao hàng đã xong
+> - **Số dư còn lại:** 9.460 RP
