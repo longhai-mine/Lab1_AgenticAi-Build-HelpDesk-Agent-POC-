@@ -1,0 +1,117 @@
+{
+  "metadata": {
+    "source": "Pros.lol",
+    "captured_at": "2026-12-14T20:05:07+08:00",
+    "captured_timezone": "Asia/Saigon",
+    "population_description": "Professional players' latest solo-queue games, as described by Pros.lol",
+    "patch": null,
+    "collection_window": null,
+    "sample_size": null,
+    "unknown_fields_note": "The rendered source pages at capture did not expose a patch, time window, or denominator for the aggregate percentages.",
+    "champion_index_url": "https://pros.lol/champions/"
+  },
+  "champions": [
+    {
+      "champion": "Ahri",
+      "role": "mid",
+      "source_url": "https://pros.lol/champion/ahri/probuilds/",
+      "patch": null,
+      "collection_window": null,
+      "sample_size": null,
+      "role_share_percent": 96.0,
+      "alternate_roles": [
+        { "role": "top", "role_share_percent": 3.0 }
+      ],
+      "aggregate_patterns": {
+        "runes": [
+          { "name": "Electrocute", "frequency_percent": null },
+          { "name": "8200", "frequency_percent": 66.0, "label_type": "rune_tree_id_as_displayed" },
+          { "name": "8400", "frequency_percent": 20.0, "label_type": "rune_tree_id_as_displayed" }
+        ],
+        "items": [
+          { "name": "Malignance", "frequency_percent": 78.0 },
+          { "name": "Ionian Boots of Lucidity", "frequency_percent": 56.0 },
+          { "name": "Lich Bane", "frequency_percent": 54.0 },
+          { "name": "Zhonya's Hourglass", "frequency_percent": 30.0 },
+          { "name": "Sorcerer's Shoes", "frequency_percent": 28.0 },
+          { "name": "Rabadon's Deathcap", "frequency_percent": 28.0 }
+        ]
+      },
+      "game_examples": [
+        {
+          "player": "SlowQ",
+          "league": "LEC",
+          "team": "SK Gaming",
+          "result": "win",
+          "kda": "3/1/6",
+          "role": "mid",
+          "keystone": "Electrocute",
+          "items_as_displayed": [
+            "Doran's Ring",
+            "Refillable Potion",
+            "Malignance",
+            "Spellslinger's Shoes",
+            "Hextech Alternator",
+            "Mejai's Soulstealer",
+            "Oracle Lens"
+          ],
+          "purchase_order_verified": false,
+          "patch": null,
+          "game_timestamp": null,
+          "matchup": null,
+          "source_url": "https://pros.lol/champion/ahri/probuilds/"
+        }
+      ]
+    },
+    {
+      "champion": "Fiora",
+      "role": "top",
+      "source_url": "https://pros.lol/champion/fiora/probuilds/",
+      "patch": null,
+      "collection_window": null,
+      "sample_size": null,
+      "role_share_percent": 98.0,
+      "alternate_roles": [
+        { "role": "bottom", "role_share_percent": 2.0 }
+      ],
+      "aggregate_patterns": {
+        "runes": [
+          { "name": "Hail of Blades", "frequency_percent": 24.0 },
+          { "name": "Press the Attack", "frequency_percent": 20.0 }
+        ],
+        "items": [
+          { "name": "Ravenous Hydra", "frequency_percent": 98.0 },
+          { "name": "Trinity Force", "frequency_percent": 57.0 },
+          { "name": "Plated Steelcaps", "frequency_percent": 47.0 },
+          { "name": "Death's Dance", "frequency_percent": 45.0 },
+          { "name": "Endless Hunger", "frequency_percent": 20.0 },
+          { "name": "Mercury's Treads", "frequency_percent": 20.0 }
+        ]
+      },
+      "game_examples": [
+        {
+          "player": "BrokenBlade",
+          "league": "LEC",
+          "team": "Movistar KOI",
+          "result": "win",
+          "kda": "11/5/4",
+          "role": "top",
+          "keystone": "Grasp of the Undying",
+          "items_as_displayed": [
+            "Trinity Force",
+            "Ravenous Hydra",
+            "Death's Dance",
+            "Guardian Angel",
+            "Plated Steelcaps",
+            "Oracle Lens"
+          ],
+          "purchase_order_verified": false,
+          "patch": null,
+          "game_timestamp": null,
+          "matchup": null,
+          "source_url": "https://pros.lol/champion/fiora/probuilds/"
+        }
+      ]
+    }
+  ]
+}
