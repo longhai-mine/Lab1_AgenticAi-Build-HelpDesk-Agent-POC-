@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "source": "Lolalytics",
+    "captured_at": "2026-12-14T19:01:47+07:00",
+    "patch": "16.24",
+    "region": "Global",
+    "queue": "Ranked Solo/Duo",
+    "rank_bracket": "Emerald+",
+    "bracket_average_win_rate_percent_observed": "51.57-51.58",
+    "bracket_champion_observations_main_view": 10273289,
+    "source_url": "https://lolalytics.com/lol/tierlist/",
+    "sample_size_note": "Role-filtered tier-list rows do not expose verifiable champion/role game counts; sample_size is null rather than estimated."
+  },
+  "champions": [
+    {"name": "Fiora", "role": "top", "tier": "S+", "win_rate_percent": 52.59, "pick_rate_percent": 4.59, "ban_rate_percent": 6.46, "lane_rate_percent": 96.66, "sample_size": null, "source_url": "https://lolalytics.com/lol/tierlist/?lane=top"},
+    {"name": "Camille", "role": "top", "tier": "S", "win_rate_percent": 51.88, "pick_rate_percent": 4.82, "ban_rate_percent": 1.83, "lane_rate_percent": 75.32, "sample_size": null, "source_url": "https://lolalytics.com/lol/tierlist/?lane=top"},
+    {"name": "Zaahen", "role": "top", "tier": "S", "win_rate_percent": 52.90, "pick_rate_percent": 3.84, "ban_rate_percent": 1.50, "lane_rate_percent": 71.38, "sample_size": null, "source_url": "https://lolalytics.com/lol/tierlist/?lane=top"},
+    {"name": "Taliyah", "role": "jungle", "tier": "S+", "win_rate_percent": 52.08, "pick_rate_percent": 2.69, "ban_rate_percent": 1.96, "lane_rate_percent": 46.21, "sample_size": null, "source_url": "https://lolalytics.com/lol/tierlist/?lane=jungle"},
+    {"name": "Zyra", "role": "jungle", "tier": "S+", "win_rate_percent": 53.30, "pick_rate_percent": 2.02, "ban_rate_percent": 5.44, "lane_rate_percent": 41.59, "sample_size": null, "source_url": "https://lolalytics.com/lol/tierlist/?lane=jungle"},
+    {"name": "Jarvan IV", "role": "jungle", "tier": "S", "win_rate_percent": 51.82, "pick_rate_percent": 8.21, "ban_rate_percent": 2.14, "lane_rate_percent": 94.49, "sample_size": null, "source_url": "https://lolalytics.com/lol/tierlist/?lane=jungle"},
+    {"name": "Vladimir", "role": "middle", "tier": "S+", "win_rate_percent": 53.07, "pick_rate_percent": 4.24, "ban_rate_percent": 6.55, "lane_rate_percent": 70.71, "sample_size": null, "source_url": "https://lolalytics.com/lol/tierlist/?lane=middle"},
+    {"name": "Ekko", "role": "middle", "tier": "S+", "win_rate_percent": 53.44, "pick_rate_percent": 5.23, "ban_rate_percent": 4.74, "lane_rate_percent": 52.56, "sample_size": null, "source_url": "https://lolalytics.com/lol/tierlist/?lane=middle"},
+    {"name": "Ahri", "role": "middle", "tier": "S", "win_rate_percent": 52.76, "pick_rate_percent": 10.56, "ban_rate_percent": 4.13, "lane_rate_percent": 95.82, "sample_size": null, "source_url": "https://lolalytics.com/lol/tierlist/?lane=middle"},
+    {"name": "Yone", "role": "middle", "tier": "S", "win_rate_percent": 51.71, "pick_rate_percent": 7.16, "ban_rate_percent": 13.19, "lane_rate_percent": 49.38, "sample_size": null, "source_url": "https://lolalytics.com/lol/tierlist/?lane=middle"},
+    {"name": "Zeri", "role": "bot", "tier": "S", "win_rate_percent": 52.64, "pick_rate_percent": 5.56, "ban_rate_percent": 1.51, "lane_rate_percent": 97.59, "sample_size": null, "source_url": "https://lolalytics.com/lol/tierlist/?lane=bottom"},
+    {"name": "Jinx", "role": "bot", "tier": "S-", "win_rate_percent": 52.63, "pick_rate_percent": 9.92, "ban_rate_percent": 3.00, "lane_rate_percent": 99.67, "sample_size": null, "source_url": "https://lolalytics.com/lol/tierlist/?lane=bottom"},
+    {"name": "Karthus", "role": "bot", "tier": "S", "win_rate_percent": 54.39, "pick_rate_percent": 0.63, "ban_rate_percent": 0.99, "lane_rate_percent": 27.48, "sample_size": null, "source_url": "https://lolalytics.com/lol/tierlist/?lane=bottom"},
+    {"name": "Thresh", "role": "support", "tier": "S+", "win_rate_percent": 52.61, "pick_rate_percent": 12.98, "ban_rate_percent": 11.01, "lane_rate_percent": 99.71, "sample_size": null, "source_url": "https://lolalytics.com/lol/tierlist/?lane=support"},
+    {"name": "Rell", "role": "support", "tier": "S+", "win_rate_percent": 53.10, "pick_rate_percent": 3.89, "ban_rate_percent": 1.37, "lane_rate_percent": 99.43, "sample_size": null, "source_url": "https://lolalytics.com/lol/tierlist/?lane=support"},
+    {"name": "Sona", "role": "support", "tier": "S", "win_rate_percent": 52.83, "pick_rate_percent": 3.43, "ban_rate_percent": 0.32, "lane_rate_percent": 99.37, "sample_size": null, "source_url": "https://lolalytics.com/lol/tierlist/?lane=support"}
+  ]
+}
