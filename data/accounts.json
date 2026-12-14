@@ -1,0 +1,8 @@
+{
+  "notice": "Tài khoản demo giả lập. Không dùng password Riot thật.",
+  "accounts": [
+    {"player_tag": "Summoner#VN01", "demo_code": "DEMO-1001"},
+    {"player_tag": "AhriMain#VN02", "demo_code": "DEMO-1002"},
+    {"player_tag": "LuxPlayer#VN03", "demo_code": "DEMO-1003"}
+  ]
+}

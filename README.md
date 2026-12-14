@@ -1,64 +1,53 @@
 # League of Legends Helpdesk Agent
 
-## Doanh nghiệp giả lập
+## Mục tiêu và phạm vi
 
-**Rift Support** là đội ngũ hỗ trợ người chơi của một doanh nghiệp giả lập cung cấp dịch vụ cộng đồng và hỗ trợ giao dịch cho *League of Legends*. Đây là dự án học tập; dữ liệu cửa hàng và giao dịch là JSON giả lập, không phản ánh thông tin trực tiếp từ Riot Games.
+Rift Support là helpdesk giả lập cho *League of Legends*. Agent hỗ trợ năm nhóm: phân tích meta, gợi ý lên đồ theo trận, khuyến mãi, skin đang sale, và trạng thái giao dịch. Các knowledge pack `meta/`, `builds/`, `shop/` là snapshot có giới hạn thời gian/coverage; agent phải nêu thiếu dữ liệu thay vì đoán. Thông tin đơn hàng và xác thực dưới đây hoàn toàn giả lập.
 
-## Năm loại câu hỏi hỗ trợ
+## Luồng hội thoại
 
-1. **Phân tích meta tướng:** Tướng nào đang hiệu quả theo vị trí và phiên bản? Xem knowledge pack trong `meta/`.
-2. **Gợi ý lên đồ:** Nên chọn trang bị nào cho tướng và trận đấu cụ thể? Xem `builds/`.
-3. **Khuyến mãi cửa hàng:** Hiện có ưu đãi nào? Xem snapshot `shop/`.
-4. **Skin có thể mua:** Những skin nào đang sale, có thể lọc theo tướng? Xem `shop/`.
-5. **Sự cố giao dịch:** Đơn mua RP hoặc skin có trạng thái thanh toán/giao vật phẩm thế nào? Dùng `lookup_order`.
+1. CLI giới thiệu Rift Support và yêu cầu Riot ID demo cùng mã demo.
+2. Ứng dụng gọi `authenticate_player` cục bộ, kiểm tra `data/accounts.json`, rồi giữ Riot ID đã xác thực trong `HelpdeskAgent` phía server. Mã demo không gửi cho LLM.
+3. Agent đưa menu 5 nhóm và nhận câu hỏi tự nhiên.
+4. Với câu hỏi giao dịch, agent gọi `lookup_my_orders` để liệt kê đơn thuộc Riot ID đã đăng nhập; người dùng không cần biết trước mã đơn. Nếu cần chi tiết, agent có thể tra `lookup_order`, hàm này chỉ trả đơn thuộc caller hiện tại.
+5. Với meta/build/shop, agent gọi `search_helpdesk_knowledge` hoặc `lookup_available_skins`; các hàm đọc trực tiếp snapshot hiện tại mỗi lần gọi, không giữ bản sao trong code.
+6. Agent dừng khi vượt 5 tool calls hoặc phát hiện call lặp. Ngoài năm phạm vi, hoặc khi dữ liệu thiếu/cũ/partial, agent nói rõ giới hạn và hỏi thêm thay vì tạo lời khuyên gây hiểu lầm.
 
-## Hai tool tra cứu
+## Đăng nhập demo
 
-- **`lookup_order(order_id)`**: Đọc `data/lookup_order.json`, tra sản phẩm, trạng thái thanh toán và trạng thái giao vật phẩm bằng mã đơn.
-- **`lookup_available_skins(champion=None)`**: Tra snapshot sale tại `shop/snapshot.json`. Snapshot hiện không có trường champion được xác minh nên tool sẽ báo chưa thể lọc theo tướng thay vì đoán từ tên skin.
+Không nhập Riot password, mã MFA, email hoặc credential thật. Đây chưa phải tích hợp Riot OAuth và không xác thực tài khoản Riot thật. Tài khoản demo công khai trong `data/accounts.json`:
 
-Hai tool chỉ đọc dữ liệu. Đơn hàng là JSON giả lập; dữ liệu sale lấy từ snapshot Rotations.lol có timestamp và coverage giới hạn, không phải trạng thái live hay catalog đầy đủ của Riot.
+| Riot ID demo | Mã demo |
+|---|---|
+| `Summoner#VN01` | `DEMO-1001` |
+| `AhriMain#VN02` | `DEMO-1002` |
+| `LuxPlayer#VN03` | `DEMO-1003` |
 
-## Cách LLM gọi tool
+Các đơn giả lập được gắn với ba tài khoản này trong `data/lookup_order.json`. Khi đăng nhập, người dùng có thể hỏi “Đơn hàng của tôi thế nào?” để agent liệt kê đơn và mã tương ứng.
 
-Định nghĩa JSON Schema cho function calling nằm trong `src/helpdesk/tool_schemas.py`; hàm thực thi nằm trong `src/helpdesk/tools.py`. Khi gửi request đến model, truyền `TOOL_SCHEMAS` vào trường tools. Khi model trả function call, ứng dụng gọi hàm tương ứng rồi gửi JSON kết quả lại cho model như tool output.
+## Chạy agent
 
-Ví dụ dispatcher nối tên tool do model trả về với hàm Python:
-
-```python
-import json
-
-from helpdesk import lookup_available_skins, lookup_order
-from helpdesk.tool_schemas import TOOL_SCHEMAS
-
-TOOL_FUNCTIONS = {
-    "lookup_order": lookup_order,
-    "lookup_available_skins": lookup_available_skins,
-}
-
-def run_model_tool_call(name: str, arguments_json: str) -> str:
-    """Thực thi function call của model và trả kết quả JSON cho model."""
-    function = TOOL_FUNCTIONS.get(name)
-    if function is None:
-        return json.dumps({"error": f"Unknown tool: {name}"}, ensure_ascii=False)
-
-    arguments = json.loads(arguments_json)
-    result = function(**arguments)
-    return json.dumps(result, ensure_ascii=False)
-```
-
-Chạy từ thư mục gốc repo để `src` nằm trong import path:
+Cần Python 3.10+ và API key OpenAI có quyền gọi Responses API. Từ thư mục gốc repo, chạy PowerShell:
 
 ```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
 $env:PYTHONPATH = "src"
-python
+$env:OPENAI_API_KEY = "YOUR_API_KEY"
+# Tùy chọn: $env:OPENAI_MODEL = "gpt-4.1-mini"
+python -m helpdesk
 ```
 
-Ví dụ gọi trực tiếp trong Python:
+Không commit API key. Trong môi trường khác, đặt `PYTHONPATH=src`, `OPENAI_API_KEY` và chạy `python -m helpdesk` tương đương.
 
-```python
-lookup_order("ORD-2026-1002")
-lookup_available_skins("Ahri")
-```
+## Tool calling
 
-Model chỉ chọn tool và tạo đối số; ứng dụng mới thực sự gọi hàm và gửi kết quả lại cho model. Không cho model sửa file JSON. Dữ liệu giao dịch và cửa hàng trong repo đều là dữ liệu học tập giả lập.
+JSON Schemas cho Responses API ở `src/helpdesk/tool_schemas.py`; implementation và dispatcher có kiểm tra caller ở `src/helpdesk/agent.py` và `src/helpdesk/tools.py`.
+
+- `lookup_my_orders()` nhận identity từ session ứng dụng, không nhận identity do model tự chọn.
+- `lookup_order(order_id, authenticated_player_tag)` được giới hạn theo caller.
+- `lookup_available_skins(champion)` đọc `shop/snapshot.json`. Snapshot hiện không có champion đã xác minh nên báo rõ khi không thể lọc thay vì suy đoán.
+- `search_helpdesk_knowledge(category, champion, role)` đọc `meta/`, `builds/` hoặc `shop/` trực tiếp; trường champion/role có thể thiếu tùy cấu trúc snapshot.
+
+Function calling là vòng lặp ứng dụng: gửi schemas cho model, nhận function call, thực thi hàm cục bộ, rồi trả JSON output về model. Không giao cho LLM quyền sửa dữ liệu hoặc chọn account identity.

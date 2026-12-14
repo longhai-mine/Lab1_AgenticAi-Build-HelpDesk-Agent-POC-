@@ -16,10 +16,13 @@ Năm nhóm câu hỏi:
 4. Tra skin đang mở bán, có thể lọc theo tướng.
 5. Hỗ trợ giao dịch RP/skin bị lỗi hoặc vật phẩm chưa nhận.
 
-Hai tool dữ liệu giả lập dự kiến:
+Các tool và nguồn dữ liệu hiện có:
 
 - `lookup_order(order_id)`: đọc `data/lookup_order.json`, trả trạng thái thanh toán và nhận vật phẩm.
-- `lookup_available_skins(champion=None)`: đọc knowledge pack `shop/snapshot.json`; chỉ lọc theo tướng khi snapshot có trường champion đã xác minh. Snapshot hiện tại không có trường này, nên tool phải báo rõ giới hạn thay vì suy đoán.
+- `authenticate_player(player_tag, demo_code)`: xác thực tài khoản demo tại `data/accounts.json`; không tích hợp với Riot và không nhận Riot password thật.
+- `lookup_my_orders(authenticated_player_tag)` / `lookup_order(order_id, authenticated_player_tag)`: giới hạn kết quả đơn theo người đã đăng nhập. Người chơi có thể liệt kê đơn của mình để biết order ID.
+- `lookup_available_skins(champion=None)`: đọc knowledge pack `shop/snapshot.json`; chỉ lọc theo tướng khi snapshot có trường champion đã xác minh.
+- `search_helpdesk_knowledge(category, champion, role)`: đọc snapshot hiện hành trong `meta/`, `builds/`, `shop/` tại lúc gọi.
 
 Knowledge packs đang được xây dựng trong repo để agent có thông tin tham khảo theo thời điểm: `meta/` cho phân tích meta tướng, `builds/` cho quan sát lối lên đồ từ pro solo queue. Bộ `builds/` hiện tại mới có ví dụ Ahri mid và Fiora top, chưa đủ độ bao phủ để hỗ trợ câu hỏi build nói chung; task làm lại được mô tả tại `Worker_Builder/tasks/PRO_BUILDS.md`. Task cửa hàng sẽ thêm `shop/` dựa trên Rotations.lol để trả lời khuyến mãi và skin đang sale; đây là dữ liệu snapshot, cần thể hiện thời điểm cập nhật và nguồn.
 
