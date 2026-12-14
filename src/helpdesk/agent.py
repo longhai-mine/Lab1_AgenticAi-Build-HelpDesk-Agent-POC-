@@ -43,6 +43,7 @@ class HelpdeskAgent:
         self.provider = os.getenv("LLM_PROVIDER", "openai-compatible")
         self.client = client or OpenAI(api_key=api_key, base_url=base_url)
         self.model = os.getenv("LLM_MODEL", os.getenv("OPENAI_MODEL", "gpt-4.1-mini"))
+        self.api_mode = os.getenv("LLM_API_MODE", "chat_completions").casefold()
         self.previous_response_id: str | None = None
         self.chat_messages: list[dict[str, Any]] = [{"role": "system", "content": SYSTEM_PROMPT}]
 
@@ -67,6 +68,10 @@ class HelpdeskAgent:
         return {"error": "unknown_tool"}
 
     def reply(self, user_text: str) -> str:
+        if self.api_mode == "chat_completions":
+            return self._reply_chat_completions(user_text)
+        if self.api_mode != "responses":
+            return "LLM_API_MODE chỉ nhận chat_completions hoặc responses."
         try:
             response = self.client.responses.create(
             model=self.model,

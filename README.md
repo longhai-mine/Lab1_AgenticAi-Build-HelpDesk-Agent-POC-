@@ -34,12 +34,13 @@ Copy-Item .env.example .env
 notepad .env
 ```
 
-Sửa các giá trị `LLM_PROVIDER`, `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY` theo nhà cung cấp của bạn. Ví dụ:
+Sửa các giá trị `LLM_PROVIDER`, `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_MODE`, `LLM_API_KEY` theo nhà cung cấp của bạn. Với cấu hình HCMUS API Fit:
 
 ```dotenv
 LLM_PROVIDER=my-provider
-LLM_BASE_URL=https://provider.example/v1
-LLM_MODEL=model-name
+LLM_BASE_URL=https://api-fit.hcmus.edu.vn/v1
+LLM_MODEL=Qwen-27B
+LLM_API_MODE=chat_completions
 LLM_API_KEY=your-provider-api-key
 ```
 
@@ -53,7 +54,7 @@ $env:PYTHONPATH = "src"
 python -m helpdesk
 ```
 
-Không commit `.env` hay API key. Provider cần hỗ trợ endpoint Responses API và function calling; provider chỉ hỗ trợ Chat Completions chưa tương thích với agent hiện tại.
+`LLM_API_MODE=chat_completions` gọi endpoint tương thích `/chat/completions`. Chỉ đặt `responses` nếu provider hỗ trợ Responses API. Không commit `.env` hay API key.
 
 ## Tool calling
 
