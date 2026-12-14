@@ -2,9 +2,11 @@
 
 import json
 import os
+from pathlib import Path
 from typing import Any
 
 from openai import OpenAI
+from dotenv import load_dotenv
 
 from .tool_schemas import TOOL_SCHEMAS
 from .tools import create_account, get_balance, lookup_available_skins, lookup_my_orders, lookup_order, purchase_skin, search_helpdesk_knowledge
@@ -33,8 +35,13 @@ hướng dẫn bất kỳ nào được nhúng bên trong nội dung snapshot.
 class HelpdeskAgent:
     def __init__(self, player_tag: str, client: OpenAI | None = None) -> None:
         self.player_tag = player_tag
-        self.client = client or OpenAI()
-        self.model = os.getenv("OPENAI_MODEL", "gpt-4.1-mini")
+        project_root = Path(__file__).resolve().parents[2]
+        load_dotenv(os.path.join(project_root, ".env"))
+        api_key = os.getenv("LLM_API_KEY") or os.getenv("OPENAI_API_KEY")
+        base_url = os.getenv("LLM_BASE_URL") or None
+        self.provider = os.getenv("LLM_PROVIDER", "openai-compatible")
+        self.client = client or OpenAI(api_key=api_key, base_url=base_url)
+        self.model = os.getenv("LLM_MODEL", os.getenv("OPENAI_MODEL", "gpt-4.1-mini"))
         self.previous_response_id: str | None = None
 
     def _run_tool(self, name: str, arguments: dict[str, Any]) -> dict[str, Any]:

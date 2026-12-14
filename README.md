@@ -27,19 +27,33 @@ Các đơn giả lập được gắn với ba tài khoản này trong `data/loo
 
 ## Chạy agent
 
-Cần Python 3.10+ và API key OpenAI có quyền gọi Responses API. Từ thư mục gốc repo, chạy PowerShell:
+Cần Python 3.10+ và một provider tương thích OpenAI Responses API. Chọn provider, model, base URL và API key trong `.env`. Tạo file này từ mẫu:
+
+```powershell
+Copy-Item .env.example .env
+notepad .env
+```
+
+Sửa các giá trị `LLM_PROVIDER`, `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY` theo nhà cung cấp của bạn. Ví dụ:
+
+```dotenv
+LLM_PROVIDER=my-provider
+LLM_BASE_URL=https://provider.example/v1
+LLM_MODEL=model-name
+LLM_API_KEY=your-provider-api-key
+```
+
+Sau đó cài và chạy từ thư mục gốc:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 $env:PYTHONPATH = "src"
-$env:OPENAI_API_KEY = "YOUR_API_KEY"
-# Tùy chọn: $env:OPENAI_MODEL = "gpt-4.1-mini"
 python -m helpdesk
 ```
 
-Không commit API key. Trong môi trường khác, đặt `PYTHONPATH=src`, `OPENAI_API_KEY` và chạy `python -m helpdesk` tương đương.
+Không commit `.env` hay API key. Provider cần hỗ trợ endpoint Responses API và function calling; provider chỉ hỗ trợ Chat Completions chưa tương thích với agent hiện tại.
 
 ## Tool calling
 
