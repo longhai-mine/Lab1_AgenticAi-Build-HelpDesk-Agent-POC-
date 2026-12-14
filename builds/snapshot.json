@@ -1,7 +1,7 @@
 {
   "metadata": {
     "source": "Pros.lol",
-    "captured_at": "2026-12-14T20:05:07+08:00",
+    "captured_at": "2026-12-14T19:05:07+07:00",
     "captured_timezone": "Asia/Saigon",
     "population_description": "Professional players' latest solo-queue games, as described by Pros.lol",
     "patch": null,
@@ -14,6 +14,7 @@
     {
       "champion": "Ahri",
       "role": "mid",
+      "captured_at": "2026-12-14T19:11:43+07:00",
       "source_url": "https://pros.lol/champion/ahri/probuilds/",
       "patch": null,
       "collection_window": null,
@@ -53,6 +54,50 @@
             "Spellslinger's Shoes",
             "Hextech Alternator",
             "Mejai's Soulstealer",
+            "Oracle Lens"
+          ],
+          "purchase_order_verified": false,
+          "patch": null,
+          "game_timestamp": null,
+          "matchup": null,
+          "source_url": "https://pros.lol/champion/ahri/probuilds/"
+        },
+        {
+          "player": "Caps",
+          "league": "LEC",
+          "team": "G2 Esports",
+          "result": "win",
+          "kda": "10/7/8",
+          "role": "mid",
+          "keystone": "Electrocute",
+          "items_as_displayed": [
+            "Lich Bane",
+            "Mejai's Soulstealer",
+            "Hextech Alternator",
+            "Malignance",
+            "Crimson Lucidity",
+            "Oracle Lens"
+          ],
+          "purchase_order_verified": false,
+          "patch": null,
+          "game_timestamp": null,
+          "matchup": null,
+          "source_url": "https://pros.lol/champion/ahri/probuilds/"
+        },
+        {
+          "player": "Hwichan",
+          "league": "LCS",
+          "team": "Fly Quest",
+          "result": "win",
+          "kda": "8/6/7",
+          "role": "mid",
+          "keystone": "Electrocute",
+          "items_as_displayed": [
+            "Zhonya's Hourglass",
+            "Dark Seal",
+            "Needlessly Large Rod",
+            "Lich Bane",
+            "Malignance",
             "Oracle Lens"
           ],
           "purchase_order_verified": false,
