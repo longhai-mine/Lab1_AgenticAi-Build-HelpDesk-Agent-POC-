@@ -1,0 +1,38 @@
+{
+  "orders": [
+    {
+      "order_id": "ORD-2026-1001",
+      "player_tag": "Summoner#VN01",
+      "item_type": "rp",
+      "item_name": "1380 RP",
+      "amount_vnd": 99000,
+      "payment_status": "paid",
+      "delivery_status": "delivered",
+      "placed_at": "2026-12-10T09:30:00+07:00",
+      "updated_at": "2026-12-10T09:31:12+07:00"
+    },
+    {
+      "order_id": "ORD-2026-1002",
+      "player_tag": "AhriMain#VN02",
+      "item_type": "skin",
+      "item_name": "Ahri Vệ Binh Tinh Tú",
+      "amount_vnd": 299000,
+      "payment_status": "paid",
+      "delivery_status": "pending",
+      "placed_at": "2026-12-13T20:15:00+07:00",
+      "updated_at": "2026-12-13T20:15:45+07:00"
+    },
+    {
+      "order_id": "ORD-2026-1003",
+      "player_tag": "LuxPlayer#VN03",
+      "item_type": "rp",
+      "item_name": "650 RP",
+      "amount_vnd": 49000,
+      "payment_status": "processing",
+      "delivery_status": "not_started",
+      "placed_at": "2026-12-14T08:00:00+07:00",
+      "updated_at": "2026-12-14T08:00:00+07:00"
+    }
+  ],
+  "notice": "Toàn bộ dữ liệu trong file là dữ liệu giả lập phục vụ học tập."
+}
