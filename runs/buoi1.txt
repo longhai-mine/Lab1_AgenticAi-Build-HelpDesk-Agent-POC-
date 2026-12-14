@@ -1,0 +1,14 @@
+Tóm tắt prompt chạy thử Helpdesk Agent
+======================================
+
+Các lượt hỏi trong transcript được nhóm theo 5 intent đã thống nhất:
+
+1. Meta: người dùng chọn Jungle rồi hỏi Jarvan IV; sau đó hỏi Ahri. Agent tra tier, win/pick/ban rate và lane rate từ snapshot Lolalytics.
+2. Build: người dùng hỏi build Ahri; agent tra rune, tần suất item và ví dụ pro từ snapshot Pros.lol, có nhắc thứ tự mua chưa được xác minh.
+3. Skin/khuyến mãi: người dùng hỏi skin hiện có; agent liệt kê các mục từ snapshot Rotations.lol và báo coverage partial, kèm thời điểm snapshot.
+4. Ví: người dùng hỏi số RP; agent trả số dư của tài khoản hiện đăng nhập.
+5. Giao dịch: người dùng hỏi mua Astronaut Poppy; agent báo giá và xin xác nhận, sau đó tạo đơn. Transcript tiếp theo chưa tìm thấy đơn mới tạo, cho thấy cần tra đơn từ cả dữ liệu đơn ban đầu lẫn đơn phát sinh trong tài khoản.
+
+Ngoài phạm vi: câu hỏi thời tiết phải được từ chối lịch sự và hướng người dùng về 5 intent hỗ trợ.
+
+Ghi chú kiểm tra: các snapshot chỉ phản ánh thời điểm ghi trong metadata, không phải dữ liệu live. Meta hiện có giới hạn coverage; không được gọi danh sách mẫu là toàn bộ tướng mạnh của một vị trí. Build data và shop data phải đọc từ các knowledge pack hiện có, không tạo bản sao dữ liệu hoặc tự suy đoán field thiếu.

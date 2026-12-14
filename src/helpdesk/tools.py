@@ -106,6 +106,10 @@ def lookup_my_orders(authenticated_player_tag: str) -> dict[str, Any]:
         return {"authenticated": False, "orders": []}
     data = _read_json("lookup_order.json")
     orders = [o for o in data.get("orders", []) if o.get("player_tag", "").casefold() == tag]
+    with ACCOUNT_PATH.open(encoding="utf-8") as file:
+        accounts = json.load(file).get("accounts", [])
+    account = next((a for a in accounts if a.get("player_tag", "").casefold() == tag), None)
+    orders.extend((account or {}).get("orders", []))
     return {"authenticated": True, "count": len(orders), "orders": orders}
 
 
@@ -126,6 +130,12 @@ def lookup_order(order_id: str, authenticated_player_tag: str) -> dict[str, Any]
     for order in data.get("orders", []):
         if (order.get("order_id", "").upper() == normalized_id
                 and order.get("player_tag", "").casefold() == player_tag):
+            return {"found": True, "order": order}
+    with ACCOUNT_PATH.open(encoding="utf-8") as file:
+        accounts = json.load(file).get("accounts", [])
+    account = next((a for a in accounts if a.get("player_tag", "").casefold() == player_tag), None)
+    for order in (account or {}).get("orders", []):
+        if order.get("order_id", "").upper() == normalized_id:
             return {"found": True, "order": order}
     return {"found": False, "message": "Không tìm thấy đơn thuộc tài khoản đã đăng nhập."}
 
@@ -187,7 +197,7 @@ def search_helpdesk_knowledge(category: str, champion: str | None = None, role: 
         data = json.load(file)
 
     rows = data.get("champions", data.get("items", []))
-    if category in {"meta", "builds"} and not champion:
+    if category == "builds" and not champion:
         return {"found": False, "error": "champion_required", "message": "Cần biết tướng để tra snapshot gọn và chính xác."}
     if champion:
         name = champion.strip().casefold()
@@ -201,6 +211,9 @@ def search_helpdesk_knowledge(category: str, champion: str | None = None, role: 
         return {"found": False, "error": "role_required", "message": "Cần biết vị trí để tra build đúng champion-role."}
     if category == "builds":
         rows = [{**row, "game_examples": row.get("game_examples", [])[:5]} for row in rows]
+    if category == "meta" and not champion and role:
+        tier_order = {"S+": 0, "S": 1, "S-": 2, "A+": 3, "A": 4, "A-": 5, "B+": 6, "B": 7, "B-": 8}
+        rows.sort(key=lambda row: (tier_order.get(row.get("tier"), 99), -(row.get("win_rate_percent") or 0)))
     return {
         "found": bool(rows),
         "category": category,

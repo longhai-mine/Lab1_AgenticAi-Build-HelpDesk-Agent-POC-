@@ -24,7 +24,9 @@ Các tool và nguồn dữ liệu hiện có:
 - `lookup_available_skins(champion=None)`: đọc knowledge pack `shop/snapshot.json`; chỉ lọc theo tướng khi snapshot có trường champion đã xác minh.
 - `search_helpdesk_knowledge(category, champion, role)`: đọc snapshot hiện hành trong `meta/`, `builds/`, `shop/` tại lúc gọi.
 
-Knowledge packs đang được xây dựng trong repo để agent có thông tin tham khảo theo thời điểm: `meta/` cho phân tích meta tướng, `builds/` cho quan sát lối lên đồ từ pro solo queue. Bộ `builds/` hiện tại mới có ví dụ Ahri mid và Fiora top, chưa đủ độ bao phủ để hỗ trợ câu hỏi build nói chung; task làm lại được mô tả tại `Worker_Builder/tasks/PRO_BUILDS.md`. Task cửa hàng sẽ thêm `shop/` dựa trên Rotations.lol để trả lời khuyến mãi và skin đang sale; đây là dữ liệu snapshot, cần thể hiện thời điểm cập nhật và nguồn.
+Knowledge packs hiện có: `meta/` (snapshot Lolalytics, coverage có giới hạn), `builds/` (snapshot Pros.lol, manifest coverage trong `builds/coverage.json`) và `shop/` (snapshot Rotations.lol, partial). Các tool chỉ đọc record phù hợp thay vì gửi nguyên snapshot lớn cho LLM; không suy diễn ngoài field đã thu thập.
+
+Tài khoản demo và trạng thái RP/đơn nằm local trong `data/accounts.json`; file này có thể thay đổi khi chạy và không được commit. Đơn hàng seed ban đầu ở `data/lookup_order.json`. Mật khẩu tài khoản mới được hash; đăng ký/đăng nhập qua CLI, không gửi password vào prompt.
 
 ## Repo và trạng thái Git
 

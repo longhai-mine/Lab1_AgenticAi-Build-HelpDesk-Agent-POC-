@@ -6,8 +6,8 @@ Rift Support là helpdesk giả lập cho *League of Legends*. Agent hỗ trợ 
 
 ## Luồng hội thoại
 
-1. CLI giới thiệu Rift Support và yêu cầu Riot ID demo cùng mã demo.
-2. Người dùng có thể đăng nhập hoặc tạo tài khoản trong CLI. Khi tạo tài khoản, người dùng tự nhập mật khẩu hai lần; mật khẩu được hash trước khi lưu và không gửi cho LLM. Mỗi tài khoản mới nhận 10.000 RP.
+1. CLI giới thiệu Rift Support, rồi cho đăng nhập hoặc tạo tài khoản demo.
+2. Khi tạo tài khoản, người dùng tự nhập mật khẩu hai lần; mật khẩu được hash trước khi lưu và không gửi cho LLM. Mỗi tài khoản mới nhận 10.000 RP.
 3. Agent đưa menu 5 nhóm và nhận câu hỏi tự nhiên.
 4. Với câu hỏi giao dịch, agent gọi `lookup_my_orders` để liệt kê đơn thuộc Riot ID đã đăng nhập; người dùng không cần biết trước mã đơn. Nếu cần chi tiết, agent có thể tra `lookup_order`, hàm này chỉ trả đơn thuộc caller hiện tại.
 5. Với meta/build/shop, agent gọi `search_helpdesk_knowledge` hoặc `lookup_available_skins`; các hàm đọc trực tiếp snapshot hiện tại mỗi lần gọi, không giữ bản sao trong code.
@@ -15,9 +15,7 @@ Rift Support là helpdesk giả lập cho *League of Legends*. Agent hỗ trợ 
 
 ## Đăng nhập demo
 
-Không nhập Riot password, mã MFA, email hoặc credential thật. Đây chưa phải tích hợp Riot OAuth và không xác thực tài khoản Riot thật. Tài khoản demo công khai trong `data/accounts.json`:
-
-Các tài khoản demo cũ có thể đăng nhập bằng mã demo đã được phát trước đây. Tài khoản mới dùng mật khẩu do người dùng tự đặt.
+Đây là tài khoản demo, chưa tích hợp Riot OAuth và không xác thực Riot ID thật. Không nhập Riot password, mã MFA hay credential thật. Tài khoản mẫu cũ dùng mã demo đã phát trước đây; tài khoản mới dùng mật khẩu do người dùng tự đặt. `data/accounts.json` có trạng thái ví/đơn demo và bị giữ local khi chạy.
 
 Các đơn giả lập được gắn với ba tài khoản này trong `data/lookup_order.json`. Khi đăng nhập, người dùng có thể hỏi “Đơn hàng của tôi thế nào?” để agent liệt kê đơn và mã tương ứng.
 
@@ -54,7 +52,7 @@ python -m helpdesk
 
 ## Tool calling
 
-JSON Schemas cho Responses API ở `src/helpdesk/tool_schemas.py`; implementation và dispatcher có kiểm tra caller ở `src/helpdesk/agent.py` và `src/helpdesk/tools.py`.
+JSON Schemas cho function calling ở `src/helpdesk/tool_schemas.py`; implementation và dispatcher có kiểm tra caller ở `src/helpdesk/agent.py` và `src/helpdesk/tools.py`.
 
 - `lookup_my_orders()` nhận identity từ session ứng dụng, không nhận identity do model tự chọn.
 - `lookup_order(order_id, authenticated_player_tag)` được giới hạn theo caller.

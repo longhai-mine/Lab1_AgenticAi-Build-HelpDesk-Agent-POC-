@@ -28,7 +28,7 @@ TOOL_SCHEMAS = [
             "type": "object",
             "properties": {
                 "category": {"type": "string", "enum": ["meta", "builds", "shop"]},
-                "champion": {"type": ["string", "null"]},
+                "champion": {"type": ["string", "null"], "description": "Optional for role overview in meta; required for builds."},
                 "role": {"type": ["string", "null"]},
             },
             "required": ["category", "champion", "role"],
