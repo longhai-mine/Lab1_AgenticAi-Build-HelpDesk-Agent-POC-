@@ -1,8 +1,10 @@
 {
   "notice": "Tài khoản demo giả lập. Không dùng password Riot thật.",
+  "currency": "RP",
+  "default_balance_rp": 10000,
   "accounts": [
-    {"player_tag": "Summoner#VN01", "demo_code": "DEMO-1001"},
-    {"player_tag": "AhriMain#VN02", "demo_code": "DEMO-1002"},
-    {"player_tag": "LuxPlayer#VN03", "demo_code": "DEMO-1003"}
+    {"player_tag": "Summoner#VN01", "demo_code": "DEMO-1001", "balance_rp": 10000},
+    {"player_tag": "AhriMain#VN02", "demo_code": "DEMO-1002", "balance_rp": 10000},
+    {"player_tag": "LuxPlayer#VN03", "demo_code": "DEMO-1003", "balance_rp": 10000}
   ]
 }

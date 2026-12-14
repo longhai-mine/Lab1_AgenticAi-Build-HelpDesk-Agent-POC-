@@ -7,7 +7,7 @@ Rift Support là helpdesk giả lập cho *League of Legends*. Agent hỗ trợ 
 ## Luồng hội thoại
 
 1. CLI giới thiệu Rift Support và yêu cầu Riot ID demo cùng mã demo.
-2. Ứng dụng gọi `authenticate_player` cục bộ, kiểm tra `data/accounts.json`, rồi giữ Riot ID đã xác thực trong `HelpdeskAgent` phía server. Mã demo không gửi cho LLM.
+2. Ứng dụng gọi `authenticate_player` cục bộ, kiểm tra `data/accounts.json`, rồi giữ Riot ID đã xác thực trong `HelpdeskAgent` phía server. Mã demo không gửi cho LLM. Tài khoản mới có thể được tạo qua tool LLM và nhận 10.000 RP.
 3. Agent đưa menu 5 nhóm và nhận câu hỏi tự nhiên.
 4. Với câu hỏi giao dịch, agent gọi `lookup_my_orders` để liệt kê đơn thuộc Riot ID đã đăng nhập; người dùng không cần biết trước mã đơn. Nếu cần chi tiết, agent có thể tra `lookup_order`, hàm này chỉ trả đơn thuộc caller hiện tại.
 5. Với meta/build/shop, agent gọi `search_helpdesk_knowledge` hoặc `lookup_available_skins`; các hàm đọc trực tiếp snapshot hiện tại mỗi lần gọi, không giữ bản sao trong code.
@@ -47,6 +47,8 @@ JSON Schemas cho Responses API ở `src/helpdesk/tool_schemas.py`; implementatio
 
 - `lookup_my_orders()` nhận identity từ session ứng dụng, không nhận identity do model tự chọn.
 - `lookup_order(order_id, authenticated_player_tag)` được giới hạn theo caller.
+- `create_account(player_tag)` tạo tài khoản demo mới, cấp ví 10.000 RP và mã demo.
+- `get_balance()` tra ví của caller; `purchase_skin(skin_name)` kiểm tra giá snapshot, số dư, trừ RP và ghi đơn trong tool.
 - `lookup_available_skins(champion)` đọc `shop/snapshot.json`. Snapshot hiện không có champion đã xác minh nên báo rõ khi không thể lọc thay vì suy đoán.
 - `search_helpdesk_knowledge(category, champion, role)` đọc `meta/`, `builds/` hoặc `shop/` trực tiếp; trường champion/role có thể thiếu tùy cấu trúc snapshot.
 

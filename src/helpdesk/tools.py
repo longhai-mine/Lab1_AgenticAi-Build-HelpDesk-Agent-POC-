@@ -1,6 +1,10 @@
 """Read-only JSON lookup tools exposed to the helpdesk LLM."""
 
 import json
+import secrets
+import threading
+import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -9,12 +13,67 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = PROJECT_ROOT / "data"
 SHOP_SNAPSHOT_PATH = PROJECT_ROOT / "shop" / "snapshot.json"
 ACCOUNT_PATH = DATA_DIR / "accounts.json"
+STATE_LOCK = threading.Lock()
 
 
 def _read_json(filename: str) -> dict[str, Any]:
     path = DATA_DIR / filename
     with path.open(encoding="utf-8") as file:
         return json.load(file)
+
+
+def _save_accounts(data: dict[str, Any]) -> None:
+    temporary = ACCOUNT_PATH.with_suffix(".tmp")
+    with temporary.open("w", encoding="utf-8") as file:
+        json.dump(data, file, ensure_ascii=False, indent=2)
+        file.write("\n")
+    temporary.replace(ACCOUNT_PATH)
+
+
+def create_account(player_tag: str) -> dict[str, Any]:
+    tag = player_tag.strip()
+    if not tag or "#" not in tag:
+        return {"created": False, "error": "Riot ID demo cần có dạng Tên#Tag."}
+    with STATE_LOCK:
+        data = _read_json("accounts.json")
+        if any(a["player_tag"].casefold() == tag.casefold() for a in data["accounts"]):
+            return {"created": False, "error": "Riot ID này đã đăng ký."}
+        code = "DEMO-" + secrets.token_hex(4).upper()
+        data["accounts"].append({"player_tag": tag, "demo_code": code, "balance_rp": 10000})
+        _save_accounts(data)
+    return {"created": True, "player_tag": tag, "demo_code": code, "balance_rp": 10000, "currency": "RP"}
+
+
+def get_balance(player_tag: str) -> dict[str, Any]:
+    with ACCOUNT_PATH.open(encoding="utf-8") as file:
+        accounts = json.load(file)["accounts"]
+    account = next((a for a in accounts if a["player_tag"].casefold() == player_tag.casefold()), None)
+    return {"found": bool(account), "balance_rp": account.get("balance_rp", 10000) if account else None, "currency": "RP"}
+
+
+def purchase_skin(player_tag: str, skin_name: str) -> dict[str, Any]:
+    with SHOP_SNAPSHOT_PATH.open(encoding="utf-8") as file:
+        shop = json.load(file)
+    matches = [i for i in shop.get("items", []) if i.get("name", "").casefold() == skin_name.strip().casefold()]
+    if len(matches) != 1:
+        return {"purchased": False, "error": "skin_not_found_or_ambiguous", "matches": [i.get("name") for i in matches]}
+    item = matches[0]
+    price = item.get("sale_price_rp") or item.get("displayed_price_rp")
+    if not isinstance(price, int) or price <= 0:
+        return {"purchased": False, "error": "verified_rp_price_unavailable", "skin": item["name"]}
+    with STATE_LOCK:
+        data = _read_json("accounts.json")
+        account = next((a for a in data["accounts"] if a["player_tag"].casefold() == player_tag.casefold()), None)
+        if not account:
+            return {"purchased": False, "error": "account_not_found"}
+        balance = account.get("balance_rp", 10000)
+        if balance < price:
+            return {"purchased": False, "error": "insufficient_balance", "price_rp": price, "balance_rp": balance}
+        order = {"order_id": "ORD-" + uuid.uuid4().hex[:10].upper(), "player_tag": account["player_tag"], "item_type": "skin", "item_name": item["name"], "amount_rp": price, "payment_status": "paid", "delivery_status": "delivered", "placed_at": datetime.now(timezone.utc).isoformat()}
+        account["balance_rp"] = balance - price
+        account.setdefault("orders", []).append(order)
+        _save_accounts(data)
+    return {"purchased": True, "order": order, "balance_rp": account["balance_rp"], "currency": "RP"}
 
 
 def authenticate_player(player_tag: str, demo_code: str) -> dict[str, Any]:

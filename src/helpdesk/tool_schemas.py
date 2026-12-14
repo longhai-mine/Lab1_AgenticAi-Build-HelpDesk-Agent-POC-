@@ -1,6 +1,9 @@
 """Function-tool schemas compatible with the OpenAI Responses API."""
 
 TOOL_SCHEMAS = [
+    {"type": "function", "name": "create_account", "description": "Tạo tài khoản demo mới với ví mặc định 10000 RP.", "parameters": {"type": "object", "properties": {"player_tag": {"type": "string"}}, "required": ["player_tag"], "additionalProperties": False}, "strict": True},
+    {"type": "function", "name": "get_balance", "description": "Tra số dư ví RP của tài khoản đang đăng nhập.", "parameters": {"type": "object", "properties": {}, "required": [], "additionalProperties": False}, "strict": True},
+    {"type": "function", "name": "purchase_skin", "description": "Mua skin theo đúng giá trong snapshot; tool xác thực giá, số dư, ghi nợ và tạo đơn. Chỉ gọi sau khi người dùng xác nhận tên và giá.", "parameters": {"type": "object", "properties": {"skin_name": {"type": "string"}}, "required": ["skin_name"], "additionalProperties": False}, "strict": True},
     {
         "type": "function", "name": "lookup_my_orders",
         "description": "Liệt kê đơn của tài khoản đã xác thực; không cần người chơi nhớ order ID.",
