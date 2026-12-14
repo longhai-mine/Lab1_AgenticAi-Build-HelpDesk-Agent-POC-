@@ -21,7 +21,7 @@ Hai tool dữ liệu giả lập dự kiến:
 - `lookup_order(order_id)`: đọc `data/lookup_order.json`, trả trạng thái thanh toán và nhận vật phẩm.
 - `lookup_available_skins(champion=None)`: đọc `data/lookup_available_skins.json`, tra skin đang mở bán, tùy chọn lọc theo tướng. “Tồn kho” ở đây nghĩa là có mở bán hay không, không phải hàng vật lý.
 
-Knowledge packs đang được xây dựng trong repo để agent có thông tin tham khảo theo thời điểm: `meta/` cho phân tích meta tướng, `builds/` cho quan sát lối lên đồ từ pro solo queue. Task cửa hàng sẽ thêm `shop/` dựa trên Rotations.lol để trả lời khuyến mãi và skin đang sale; đây là dữ liệu snapshot, cần thể hiện thời điểm cập nhật và nguồn.
+Knowledge packs đang được xây dựng trong repo để agent có thông tin tham khảo theo thời điểm: `meta/` cho phân tích meta tướng, `builds/` cho quan sát lối lên đồ từ pro solo queue. Bộ `builds/` hiện tại mới có ví dụ Ahri mid và Fiora top, chưa đủ độ bao phủ để hỗ trợ câu hỏi build nói chung; task làm lại được mô tả tại `Worker_Builder/tasks/PRO_BUILDS.md`. Task cửa hàng sẽ thêm `shop/` dựa trên Rotations.lol để trả lời khuyến mãi và skin đang sale; đây là dữ liệu snapshot, cần thể hiện thời điểm cập nhật và nguồn.
 
 ## Repo và trạng thái Git
 

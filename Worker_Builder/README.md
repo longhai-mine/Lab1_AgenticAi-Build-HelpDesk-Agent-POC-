@@ -18,5 +18,6 @@
 - Task đầu tiên: `tasks/ANALYSIS_GAME.md`.
 - Kết quả task đầu dự kiến: `results/meta_analysis.md`.
 - Task cửa hàng độc lập, không thuộc WB: `tasks/SHOP_SALES.md` (chưa giao/chưa bắt đầu).
+- Task làm lại knowledge pack build trên toàn bộ champion/vị trí khả dụng: `tasks/PRO_BUILDS.md` (đã thiết kế lại; chưa giao).
 
 Mọi task có trạng thái `IN_PROGRESS` phải được đăng ký trên board trước khi bắt đầu. Sau khi review, manager đổi trạng thái thành `DONE` hoặc `BLOCKED`; không xóa lịch sử task.
