@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from openai import OpenAI
+from openai import NotFoundError
 from dotenv import load_dotenv
 
 from .tool_schemas import TOOL_SCHEMAS
@@ -43,6 +44,7 @@ class HelpdeskAgent:
         self.client = client or OpenAI(api_key=api_key, base_url=base_url)
         self.model = os.getenv("LLM_MODEL", os.getenv("OPENAI_MODEL", "gpt-4.1-mini"))
         self.previous_response_id: str | None = None
+        self.chat_messages: list[dict[str, Any]] = [{"role": "system", "content": SYSTEM_PROMPT}]
 
     def _run_tool(self, name: str, arguments: dict[str, Any]) -> dict[str, Any]:
         if name == "lookup_my_orders":
@@ -65,14 +67,18 @@ class HelpdeskAgent:
         return {"error": "unknown_tool"}
 
     def reply(self, user_text: str) -> str:
-        response = self.client.responses.create(
+        try:
+            response = self.client.responses.create(
             model=self.model,
             instructions=SYSTEM_PROMPT,
             input=user_text,
             tools=TOOL_SCHEMAS,
             previous_response_id=self.previous_response_id,
             max_output_tokens=1200,
-        )
+            )
+        except NotFoundError:
+            # Many OpenAI-compatible providers expose Chat Completions but not Responses.
+            return self._reply_chat_completions(user_text)
         seen: set[tuple[str, str]] = set()
         calls = 0
         while True:
@@ -107,3 +113,26 @@ class HelpdeskAgent:
                 previous_response_id=response.id,
                 max_output_tokens=1200,
             )
+
+    def _reply_chat_completions(self, user_text: str) -> str:
+        self.chat_messages.append({"role": "user", "content": user_text})
+        tools = [{"type": "function", "function": {k: v for k, v in schema.items() if k not in {"type", "name"}} | {"name": schema["name"]}} for schema in TOOL_SCHEMAS]
+        seen: set[tuple[str, str]] = set()
+        calls = 0
+        while True:
+            response = self.client.chat.completions.create(model=self.model, messages=self.chat_messages, tools=tools)
+            message = response.choices[0].message
+            self.chat_messages.append(message.model_dump(exclude_none=True))
+            if not message.tool_calls:
+                return message.content or "Mình chưa tạo được câu trả lời. Bạn thử diễn đạt lại nhé."
+            for call in message.tool_calls:
+                calls += 1
+                signature = (call.function.name, call.function.arguments)
+                if calls > 5 or signature in seen:
+                    return "Mình đã dừng vì vượt giới hạn hoặc phát hiện tra cứu lặp. Bạn thử hỏi hẹp hơn nhé."
+                seen.add(signature)
+                try:
+                    result = self._run_tool(call.function.name, json.loads(call.function.arguments))
+                except (ValueError, KeyError, TypeError) as error:
+                    result = {"error": "invalid_tool_arguments", "detail": str(error)}
+                self.chat_messages.append({"role": "tool", "tool_call_id": call.id, "content": json.dumps(result, ensure_ascii=False)})
