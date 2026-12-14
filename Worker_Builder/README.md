@@ -17,5 +17,6 @@
 - Quy tắc worker đầy đủ: `WORKER_RULES.md`.
 - Task đầu tiên: `tasks/ANALYSIS_GAME.md`.
 - Kết quả task đầu dự kiến: `results/meta_analysis.md`.
+- Task cửa hàng độc lập, không thuộc WB: `tasks/SHOP_SALES.md` (chưa giao/chưa bắt đầu).
 
 Mọi task có trạng thái `IN_PROGRESS` phải được đăng ký trên board trước khi bắt đầu. Sau khi review, manager đổi trạng thái thành `DONE` hoặc `BLOCKED`; không xóa lịch sử task.
