@@ -1,32 +1,35 @@
-# Match-specific build guidance from Pros.lol
+# Pros.lol build coverage and analysis
 
-## Source and capture
+## Method
 
-Pros.lol describes its champion pages as items, runes, and skill orders from professional players' latest games, and says a user can filter by role or league and open a game for its full build. The champion index says it lists champions the pros play in solo queue and supports role filtering. Captured 2026-12-14 20:05:07 Asia/Saigon (UTC+08:00). The page text did not identify a patch, data window, or the sample denominator for displayed frequencies.
+Collected from [Pros.lol Champions](https://pros.lol/champions/) between 2026-12-14T19:33:03+07:00 and 2026-12-14T19:54:42+07:00. The index listed 173 champions. Each index page was checked; for each page with visible role shares, positive-share roles were opened through their direct role filters. No league filter was applied. Up to five distinct rendered game rows were retained for each collected role page; all rows were kept when fewer than five appeared. Item order as rendered is not verified purchase chronology.
 
-Sources: [champion index](https://pros.lol/champions/), [Ahri builds](https://pros.lol/champion/ahri/probuilds/), [Fiora builds](https://pros.lol/champion/fiora/probuilds/).
+## Coverage
 
-## What was visible in this snapshot
+Status: **partial**. Champion pages: 173/173 checked; 172 with build data; 0 confirmed no-data pages; 1 with data inaccessible; 0 unchecked. Role pages: 295 collected, 0 no data, 2 inaccessible, 3 unchecked. Snapshot contains 1285 rendered game rows. 69 collected role pages displayed fewer than five rows; all visible rows were included. The per-champion evidence is in `coverage.json`.
 
-| Champion / role | Page observations | How to read it |
-|---|---|---|
-| Ahri / mid | Page role share: mid 96%, top 3%. Electrocute was the prominent rune label; visible rune-tree frequencies included 8200 at 66% and 8400 at 20%. Item summary showed Malignance 78%, Ionian Boots of Lucidity 56%, Lich Bane 54%, Zhonya's Hourglass 30%, Sorcerer's Shoes 28%, Rabadon's Deathcap 28%. | The first three listed items are common page-level signals, but the aggregate does not show which sequence is optimal for a specific matchup. The two boot choices suggest builds vary. Rune tree IDs are preserved as shown because detailed names did not render in the captured text. |
-| Fiora / top | Page role share: top 98%, bottom 2%. Visible keystone labels included Hail of Blades 24% and Press the Attack 20%. Item summary showed Ravenous Hydra 98%, Trinity Force 57%, Plated Steelcaps 47%, Death's Dance 45%, Endless Hunger 20%, Mercury's Treads 20%. | Ravenous Hydra is a strong common-item signal in this snapshot; defensive boots/items vary. Different keystones on the same page mean do not assume one rune setup applies to every lane/game. |
+The Katarina index page returned HTTP 200, but its current live data wrapper was empty. Direct bottom and jungle filter requests also returned empty wrappers. Top, mid, and support were not checked because no current role-share summary rendered. The web-readable page was cached three months earlier and was excluded from the snapshot. This is the remaining coverage gap.
 
-These are page-level summaries observed at capture time, not patch-filtered statistics with a known denominator. Full values are in `snapshot.json`.
+| Role | Collected | No data | Inaccessible | Not checked |
+|---|---:|---:|---:|---:|
+| top | 81 | 0 | 0 | 1 |
+| jungle | 66 | 0 | 1 | 0 |
+| mid | 58 | 0 | 0 | 1 |
+| bot | 38 | 0 | 1 | 0 |
+| support | 52 | 0 | 0 | 1 |
 
-## Applying observations to an actual match
+## Visible aggregate item labels by role
 
-For a draft recommendation, first confirm champion and role, then ask for enemy lane matchup and the relevant enemy composition (damage types, crowd control, healing/sustain, and threats). For an in-progress recommendation, also ask current game time, gold, completed components/items, whether the player is ahead or behind, and the next objective/team-fight need. Rank or comfort level can affect whether a mechanically demanding choice is appropriate.
+Counts indicate the number of collected role-page summaries where an item appeared; they are page-presence counts, not pooled player usage rates.
 
-Use Pros.lol aggregate frequencies to identify a **typical starting point** for the exact champion and role. Then use individual game examples as evidence that alternatives exist, not as proof those alternatives counter the user's opponents. State a short typical core and explain any deviation in terms of the supplied matchup/state. Clearly label (a) page observation, (b) contextual reasoning, and (c) unknowns. If context is missing, ask rather than fabricate an exact six-item build.
+| Role | Pages | Items most often displayed |
+|---|---:|---|
+| top | 81 | Plated Steelcaps (43/81 summaries), Mercury's Treads (27/81 summaries), Boots of Swiftness (21/81 summaries), Death's Dance (15/81 summaries) |
+| jungle | 66 | Mercury's Treads (32/66 summaries), Plated Steelcaps (28/66 summaries), Death's Dance (21/66 summaries), Sorcerer's Shoes (17/66 summaries) |
+| mid | 58 | Sorcerer's Shoes (27/58 summaries), Ionian Boots of Lucidity (25/58 summaries), Shadowflame (19/58 summaries), Zhonya's Hourglass (18/58 summaries) |
+| bot | 38 | Infinity Edge (19/38 summaries), Berserker's Greaves (16/38 summaries), Lord Dominik's Regards (15/38 summaries), Yun Tal Wildarrows (9/38 summaries) |
+| support | 52 | Celestial Opposition (35/52 summaries), Ionian Boots of Lucidity (28/52 summaries), Locket of the Iron Solari (25/52 summaries), Knight's Vow (22/52 summaries) |
 
-## Limits
+## Agent use and limits
 
-- The observed population is pro players' solo-queue games, not all ranked players and not necessarily pro-stage games.
-- Pros.lol's captured text did not expose patch, capture window, match denominator, or item-specific sample counts. Do not infer these from its “latest” wording or page percentages.
-- Page percentages lack enough context here to calculate confidence intervals or compare causal outcomes.
-- Item lists visible under a game were not accompanied by purchase timestamps in the captured text. `items_as_displayed` is not claimed to be purchase order.
-- A high-frequency item is not automatically correct into every opponent composition. These observations do not guarantee performance or replace current patch/game-state validation.
-- This dataset covers only two champion/role examples and cannot support other champions. Query a current source or ask for context when there is no matching record.
-- Pros.lol states it is not endorsed by Riot Games; Riot and associated properties remain Riot trademarks.
+Use exact champion-role records and cite each `source_url` and `captured_at`. Page frequencies describe the source page, not optimality or win effects. Game examples show rendered choices, not purchase order or matchup counters. Ask for match context before situational guidance. Pros.lol describes pro solo-queue games; dataset-wide patch, window, denominator, and sample size were not exposed. These data are descriptive and are not Riot advice.
