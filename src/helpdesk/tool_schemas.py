@@ -25,8 +25,9 @@ TOOL_SCHEMAS = [
         "type": "function",
         "name": "lookup_available_skins",
         "description": (
-            "Liệt kê skin đang được đánh dấu mở bán trong catalog JSON giả lập. "
-            "Có thể lọc chính xác theo tên tướng; dữ liệu không phải cửa hàng live."
+            "Tra các skin trong snapshot sale Rotations.lol có thời điểm và độ bao phủ giới hạn. "
+            "Lọc theo tướng chỉ khả dụng nếu snapshot có trường champion đã xác minh; "
+            "không suy đoán tướng từ tên skin. Không phải trạng thái cửa hàng live."
         ),
         "parameters": {
             "type": "object",

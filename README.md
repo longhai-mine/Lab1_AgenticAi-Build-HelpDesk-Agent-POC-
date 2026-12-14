@@ -15,9 +15,9 @@
 ## Hai tool tra cứu
 
 - **`lookup_order(order_id)`**: Đọc `data/lookup_order.json`, tra sản phẩm, trạng thái thanh toán và trạng thái giao vật phẩm bằng mã đơn.
-- **`lookup_available_skins(champion=None)`**: Đọc `data/lookup_available_skins.json`, liệt kê skin có `available: true`, tùy chọn lọc theo tên tướng.
+- **`lookup_available_skins(champion=None)`**: Tra snapshot sale tại `shop/snapshot.json`. Snapshot hiện không có trường champion được xác minh nên tool sẽ báo chưa thể lọc theo tướng thay vì đoán từ tên skin.
 
-Hai tool chỉ đọc dữ liệu JSON giả lập. Danh sách skin là catalog học tập đánh dấu món có đang mở bán hay không, không phải tồn kho vật lý hay dữ liệu cửa hàng Riot trực tiếp.
+Hai tool chỉ đọc dữ liệu. Đơn hàng là JSON giả lập; dữ liệu sale lấy từ snapshot Rotations.lol có timestamp và coverage giới hạn, không phải trạng thái live hay catalog đầy đủ của Riot.
 
 ## Cách LLM gọi tool
 
